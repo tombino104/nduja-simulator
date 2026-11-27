@@ -1,0 +1,10 @@
+# Local run:  docker compose up --build   ->  http://localhost:3000
+services:
+  nduja:
+    build: .
+    image: ghcr.io/tombino104/nduja-simulator:dev
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./data:/data

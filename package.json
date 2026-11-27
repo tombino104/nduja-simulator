@@ -1,0 +1,16 @@
+{
+  "name": "nduja-simulator",
+  "version": "1.0.0",
+  "description": "'Nduja Simulator: 3D browser game with a PvP arena, plus the small server that hosts it.",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node server/server.js",
+    "dev": "node --watch server/server.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}
