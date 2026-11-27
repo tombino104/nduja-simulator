@@ -24,8 +24,9 @@ jobs:
       - run: npm test
 
   image:
-    # Publishes ghcr.io/tombino104/nduja-simulator:<version> (amd64 + arm64) when a v* tag is pushed.
-    if: startsWith(github.ref, 'refs/tags/v')
+    # Publishes ghcr.io/tombino104/nduja-simulator (amd64 + arm64): ":latest" for every push to main that passes
+    # the tests, and ":X.Y.Z" when a vX.Y.Z tag is pushed.
+    if: github.event_name != 'pull_request'
     needs: test
     runs-on: ubuntu-latest
     steps:
@@ -43,7 +44,8 @@ jobs:
           images: ghcr.io/tombino104/nduja-simulator
           tags: |
             type=semver,pattern={{version}}
-            type=raw,value=latest
+            type=raw,value=latest,enable={{is_default_branch}}
+            type=sha,prefix=main-,enable={{is_default_branch}}
           labels: |
             org.opencontainers.image.source=https://github.com/tombino104/nduja-simulator
       - uses: docker/build-push-action@v6

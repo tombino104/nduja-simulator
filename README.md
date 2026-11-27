@@ -8,7 +8,7 @@ e classifica Elo su SQLite.
 public/            il gioco (index.html), Three.js e font in locale, adattatore di rete (net-shim.js)
 server/server.js   HTTP + WebSocket + SQLite (unica dipendenza: ws)
 tests/             test del server (npm test)
-Dockerfile         immagine amd64/arm64 (pubblicata su ghcr.io dalla CI quando si crea un tag vX.Y.Z)
+Dockerfile         immagine amd64/arm64 (pubblicata su ghcr.io dalla CI a ogni push su main)
 ```
 
 ## Avvio
@@ -53,8 +53,8 @@ la validazione dei colpi lato server.
 
 ## Pubblicazione
 
-Un tag `vX.Y.Z` fa partire la CI (`.github/workflows/ci.yml`): test, poi build multi-architettura e push su
-`ghcr.io/tombino104/nduja-simulator:X.Y.Z` e `:latest`. Il pacchetto su GHCR deve essere **pubblico** perché
+Ogni push su `main` fa partire la CI (`.github/workflows/ci.yml`): test, poi build multi-architettura e push su
+`ghcr.io/tombino104/nduja-simulator:latest`. Un tag `vX.Y.Z` pubblica anche `:X.Y.Z`. Il pacchetto su GHCR deve essere **pubblico** perché
 Umbrel possa scaricarlo senza credenziali.
 L'app per Umbrel sta nello store [tombino104-store](https://github.com/tombino104/tombino104-store).
 
