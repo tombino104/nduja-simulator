@@ -22,6 +22,14 @@ docker compose up --build
 
 Serve Node 22.13 o più recente (usa `node:sqlite`, nessun modulo nativo da compilare).
 
+## Telefono e tablet
+
+Se il puntatore principale è un dito, il gioco chiede di girare il telefono in orizzontale e mostra i comandi
+touch: a sinistra la leva per muoversi (spinta oltre il cerchio si corre), a destra si trascina per guardare,
+più i tasti per colpire, saltare, usare, abbassarsi, cambiare arma, kit, raffica, chat e pausa.
+Su Android passa anche a schermo intero; Safari su iPhone non lo permette.
+Per provarli sul computer aggiungi `?touch=1` all'indirizzo (`?touch=0` li disattiva).
+
 ## Come funziona il multiplayer
 
 Il gioco è *peer-authoritative*: ogni client invia il proprio stato (posizione, arma, vita, colpi sparati,
