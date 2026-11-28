@@ -2,7 +2,9 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <title>'Nduja Simulator</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="stylesheet" href="fonts/fonts.css">
@@ -246,6 +248,85 @@ body.wasted canvas { filter: grayscale(1) contrast(1.15) brightness(.85); }
 .btn.alt { background: transparent; color: var(--crema); box-shadow: inset 0 0 0 2px var(--crema), 0 5px 0 rgba(0,0,0,.4); }
 .btn.alt:hover { background: rgba(244,231,201,.12); }
 .titlebox .note { text-shadow: 0 2px 8px #000; color: rgba(244,231,201,.8); }
+
+/* ---- phones and tablets (body.touch is set by the script) ---- */
+#touch { position: fixed; inset: 0; touch-action: none; }
+#rotate { position: fixed; inset: 0; z-index: 20; display: none; place-content: center; justify-items: center; gap: 18px; padding: 24px; text-align: center; background: var(--carbone); }
+#rotate i { display: block; width: 58px; height: 104px; border: 4px solid var(--crema); border-radius: 12px; animation: rotphone 2.2s ease-in-out infinite; }
+#rotate b { font-family: var(--display); font-weight: 400; font-size: 32px; line-height: 1.15; color: var(--crema); text-shadow: 0 3px 0 var(--peperoncino); }
+#rotate span { max-width: 20em; font-size: 19px; color: rgba(244,231,201,.75); }
+@keyframes rotphone { 0%, 20% { transform: rotate(0); } 60%, 100% { transform: rotate(-90deg); } }
+@media (orientation: portrait) { body.touch #rotate { display: grid; } }
+body.touch { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; overscroll-behavior: none; }
+body.touch input { -webkit-user-select: text; user-select: text; }
+body.touch { --sl: env(safe-area-inset-left, 0px); --sr: env(safe-area-inset-right, 0px); --sb: env(safe-area-inset-bottom, 0px); --st: env(safe-area-inset-top, 0px); }
+#stick { position: absolute; width: 120px; height: 120px; margin: -60px 0 0 -60px; left: calc(var(--sl, 0px) + 96px); top: calc(100% - 96px - var(--sb, 0px)); border-radius: 50%; border: 2px solid rgba(244,231,201,.4); background: rgba(27,19,16,.3); pointer-events: none; opacity: .65; }
+#stick i { position: absolute; left: 50%; top: 50%; width: 52px; height: 52px; margin: -26px 0 0 -26px; border-radius: 50%; background: rgba(244,231,201,.75); }
+#stick.on { opacity: 1; }
+#stick.run { border-color: var(--senape); } #stick.run i { background: var(--senape); }
+.tb { position: absolute; display: grid; place-content: center; justify-items: center; padding: 0; width: 50px; height: 50px; border-radius: 50%; border: 2px solid rgba(244,231,201,.55); background: rgba(27,19,16,.55); color: var(--crema); font-family: var(--body); font-size: 14px; font-weight: 700; letter-spacing: .03em; line-height: 1.05; text-transform: uppercase; touch-action: none; right: calc(var(--sr, 0px) + var(--x)); bottom: calc(var(--sb, 0px) + var(--y)); }
+.tb i { font-style: normal; font-size: 13px; color: var(--senape); }
+.tb.down, .tb[aria-pressed="true"] { background: rgba(232,171,50,.6); border-color: var(--senape); }
+#tbFire { --x: 24px; --y: 44px; width: 86px; height: 86px; font-size: 18px; background: rgba(209,42,23,.7); }
+#tbFire.down { background: #ff3b1f; }
+#tbJump { --x: 122px; --y: 22px; width: 62px; height: 62px; }
+#tbUse { --x: 120px; --y: 98px; width: 70px; height: 70px; background: rgba(232,171,50,.85); color: var(--carbone); border-color: var(--crema); }
+#tbCrouch { --x: 34px; --y: 142px; }
+#tbWeapon { --x: 34px; --y: 202px; }
+#tbKit { --x: 96px; --y: 180px; }
+#tbRapid { --x: 156px; --y: 180px; }
+.tb.top { bottom: auto; right: auto; top: calc(var(--st, 0px) + 6px); width: 42px; height: 42px; font-size: 18px; }
+#tbPause { left: calc(50% - 21px); }
+#tbChat { left: calc(50% - 71px); font-size: 12px; }
+body.touch #help, body.touch #arChatHint, body.touch #cons, body.touch #arms .lbl, body.touch #prompt .key { display: none; }
+body.touch #goals { left: calc(var(--sl) + 6px); top: calc(var(--st) + 6px); max-width: 290px; transform: scale(.58); transform-origin: top left; }
+body.touch #stats { right: calc(var(--sr) + 6px); top: calc(var(--st) + 6px); min-width: 0; transform: scale(.58); transform-origin: top right; }
+body.touch #minimap { top: calc(var(--st) + 6px); right: calc(var(--sr) + 112px); width: 108px; height: auto; }
+body.touch #hud.arena #minimap { left: calc(var(--sl) + 6px); right: auto; top: calc(var(--st) + 6px); width: 108px; }
+body.touch #arBoard { right: calc(var(--sr) + 6px); transform: scale(.55); transform-origin: top right; }
+body.touch #hud.arena #arBoard { top: calc(var(--st) + 6px); }
+body.touch #health { left: 50%; bottom: calc(var(--sb) + 4px); width: 210px; padding: 3px 10px 6px; transform: translateX(-50%); }
+body.touch #health .bar { height: 10px; margin-top: 2px; } body.touch #hptext { font-size: 18px; } body.touch #health .lbl { font-size: 11px; } body.touch #tally { display: none; }
+body.touch #arms { right: auto; left: 50%; bottom: calc(var(--sb) + 52px); min-width: 300px; padding: 5px 10px; text-align: center; pointer-events: auto; transform: translateX(-50%) scale(.64); transform-origin: bottom center; }
+body.touch #slots { justify-content: center; gap: 8px; } body.touch #slots span { width: 40px; height: 40px; font-size: 20px; }
+body.touch #bossbar { top: calc(var(--st) + 54px); width: 34vw; } body.touch #bossbar span { font-size: 15px; }
+body.touch #toast { top: 25%; width: max-content; max-width: 40vw; padding: 6px 12px; font-size: 17px; line-height: 1.2; }
+body.touch #prompt { top: calc(50% + 24px); font-size: 17px; padding: 5px 12px; max-width: 46vw; white-space: normal; text-align: center; }
+body.touch #eatbar { top: calc(50% + 66px); width: 160px; }
+body.touch #hot { font-size: 52px; }
+body.touch .pop { font-size: 26px; } body.touch .pop.big { font-size: 42px; }
+body.touch #nowPlaying { top: calc(var(--st) + 52px); font-size: 11px; }
+body.touch #cheatTag { bottom: calc(var(--sb) + 110px); font-size: 12px; }
+body.touch #arDead, body.touch #arBanner { transform: translate(-50%, -50%) scale(.7); width: max-content; max-width: 90vw; }
+body.touch #arChat { left: calc(var(--sl) + 6px); top: 122px; bottom: auto; width: 30vw; }
+body.touch #arChatLog { max-height: 70px; } body.touch #arChatLog div { font-size: 13px; }
+body.touch #arChat.open { z-index: 2; width: 46vw; left: 27vw; top: 52px; }
+body.touch .screen.title { place-items: safe center; }
+body.touch #pause.arpause { align-items: safe center; padding-bottom: 16px; }
+@media (max-height: 560px) {
+  body.touch .screen { padding: 12px calc(var(--sr) + 16px) 12px calc(var(--sl) + 16px); }
+  body.touch .card { padding: 14px 20px; }
+  body.touch .card h1 { font-size: 30px; }
+  body.touch .card .eyebrow, body.touch .titlebox .eyebrow { font-size: 14px; margin-bottom: 4px; }
+  body.touch .card p.lede { margin: 6px 0 10px; font-size: 16px; }
+  body.touch .logo { font-size: 38px; } body.touch .logo span { display: inline-block; margin: 0 .15em; }
+  body.touch .tag { margin: 6px 0 10px; font-size: 17px; }
+  body.touch .menubtns { gap: 9px; }
+  body.touch .btn.big { font-size: 20px; padding: 9px 18px 7px; }
+  body.touch .btn { font-size: 19px; padding: 9px 20px 7px; }
+  body.touch .btn.small { font-size: 15px; padding: 6px 12px 5px; }
+  body.touch .modehint, body.touch .titlebox .note { font-size: 14px; }
+  body.touch .titlebox .note { margin-top: 10px; }
+  body.touch .settings { margin-bottom: 10px; padding: 8px 12px; gap: 6px 12px; }
+  body.touch .settings label, body.touch .settings output { font-size: 17px; }
+  body.touch #over .time { font-size: 38px; }
+  body.touch .shophead { margin-bottom: 8px; } body.touch .wallet span { display: none; } body.touch .wallet b { font-size: 28px; }
+  body.touch #shopList, body.touch #pickList { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px; margin: 0 0 10px; }
+  body.touch .item { gap: 3px; padding: 8px 10px; }
+  body.touch .item h3 { font-size: 16px; } body.touch .item p { font-size: 14px; } body.touch .item .tag, body.touch .item .tiers { font-size: 11px; margin-bottom: 2px; } body.touch .item .price { font-size: 19px; }
+  body.touch #shopClose { position: sticky; bottom: 0; z-index: 1; display: block; margin-left: auto; font-size: 15px; }
+  body.touch .keys { gap: 6px 16px; margin-bottom: 10px; } body.touch .keys li { font-size: 15px; line-height: 1.2; gap: 8px; } body.touch .keys .caps { min-width: 74px; } body.touch .keys .key { height: 26px; font-size: 14px; }
+}
 </style>
 </head>
 <body>
@@ -253,6 +334,18 @@ body.wasted canvas { filter: grayscale(1) contrast(1.15) brightness(.85); }
 
 <div id="fade"></div>
 <div id="vignette"></div>
+<div id="touch" class="hidden">
+  <div id="stick"><i></i></div>
+  <button id="tbFire" class="tb" type="button">Colpisci</button>
+  <button id="tbJump" class="tb" type="button">Salta</button>
+  <button id="tbUse" class="tb hidden" type="button">Usa</button>
+  <button id="tbCrouch" class="tb" type="button" aria-pressed="false">Giù</button>
+  <button id="tbWeapon" class="tb hidden" type="button">Arma</button>
+  <button id="tbKit" class="tb hidden" type="button">Kit<i></i></button>
+  <button id="tbRapid" class="tb hidden" type="button">Raffica<i></i></button>
+  <button id="tbChat" class="tb top hidden" type="button">Chat</button>
+  <button id="tbPause" class="tb top" type="button" aria-label="Pausa">II</button>
+</div>
 <div id="hud" class="hidden">
   <div id="heat"></div>
   <div id="hurt"></div>
@@ -426,6 +519,8 @@ body.wasted canvas { filter: grayscale(1) contrast(1.15) brightness(.85); }
   </div>
 </section>
 
+<div id="rotate"><i aria-hidden="true"></i><b>Gira il telefono<br>in orizzontale</b><span>Se lo schermo non ruota, disattiva il blocco della rotazione.</span></div>
+
 <script src="vendor/three.min.js"></script>
 <script src="net-shim.js"></script>
 <script>
@@ -439,11 +534,21 @@ const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const lerp = (a, b, k) => a + (b - a) * k;
 const ease = k => k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
 const $ = id => document.getElementById(id);
+/* touch device = the main pointer is a finger (phones, tablets). ?touch=1 / ?touch=0 forces it, for testing */
+const TOUCH = (function () {
+  const q = /[?&]touch=([01])/.exec(location.search); if (q) return q[1] === '1';
+  const m = s => !!(window.matchMedia && window.matchMedia(s).matches);
+  return m('(pointer: coarse)') && m('(hover: none)');
+})();
+if (TOUCH) document.body.classList.add('touch');
+/* on touch screens the in-game hints name the on-screen buttons instead of keys and mouse */
+const TOUCH_WORDS = [[/Tieni premuto E per mangiare/g, 'Tieni premuto MANGIA'], [/Tieni premuto per mangiare la 'nduja/g, 'Tieni premuto MANGIA'], [/tieni premuto il clic/gi, 'tieni premuto COLPISCI'], [/\(clic\)/g, '(tasto COLPISCI)'], [/\bcon E\b/g, 'col tasto USA'], [/ · tasto (\d)/g, ' · arma $1'], [/in alto a destra/g, 'in alto']];
+const tx = s => TOUCH ? TOUCH_WORDS.reduce((a, w) => a.replace(w[0], w[1]), String(s)) : s;
 
 /* ============ renderer / scene ============ */
 const canvas = $('c');
 const renderer = new T.WebGLRenderer({ canvas, antialias: true });
-renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, TOUCH ? 1.5 : 2));
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = T.PCFSoftShadowMap;
 renderer.outputColorSpace = T.SRGBColorSpace;
@@ -2296,7 +2401,7 @@ function tween(dur, fn, done) { tweens.push({ t: 0, dur, fn, done }); }
 function pop(obj, to) { const s = to || obj.scale.x; obj.visible = true; obj.scale.setScalar(.01); tween(.25, k => obj.scale.setScalar(lerp(.01, s, 1 - Math.pow(1 - k, 3)))); }
 
 const toastEl = $('toast'); let toastTimer = 0;
-function toast(msg) { toastEl.textContent = msg; toastEl.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2800); }
+function toast(msg) { toastEl.textContent = tx(msg); toastEl.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2800); }
 function popText(txt, cls) {
   const d = document.createElement('div'); d.className = 'pop ' + (cls || ''); d.textContent = txt;
   d.style.marginLeft = ((Math.random() - .5) * 120) + 'px'; $('hud').appendChild(d); setTimeout(() => d.remove(), 1000);
@@ -2406,7 +2511,7 @@ const WEAPONS = [
   { id: 'mazza', name: 'Mazza chiodata', melee: true, dmg: 10, cd: .62, rapCd: .34, dur: .4, reach: 2.3, cone: .5, pow: 15, kick: 1.4, shake: 1.0, style: 'chop', price: 110, desc: '10 di danno: un colpo per un cavallo semplice, tre per un corazzato.' },
   { id: 'katana', name: 'Katana', melee: true, dmg: 15, cd: .42, rapCd: .2, dur: .22, reach: 2.9, cone: .3, pow: 14, kick: .7, shake: .45, style: 'slash', price: 180, desc: '15 di danno, veloce e con grande portata: due colpi per un corazzato.' },
   { id: 'sparapatate', name: 'Cerbottà', dmg: 7, cd: .6, rapCd: .25, perp: .55, max: 1, kick: 1.1, shake: .8, muzzle: [0, .03, -.7], price: 150, desc: 'Una cerbottana calabrese: soffia dardi a distanza. 7 di danno, due colpi per un cavallo semplice.' },
-  { id: 'mitra', name: 'Mitraglietta', auto: true, dmg: 2, cd: .11, rapCd: .07, perp: .5, max: 1, kick: .35, shake: .3, muzzle: [0, .03, -.62], price: 260, desc: 'Fuoco automatico: tieni premuto il clic. Caricatore da 25 colpi da 2, ricarica in 2 secondi.' },
+  { id: 'mitra', name: 'Mitraglietta', auto: true, dmg: 2, cd: .11, rapCd: .07, perp: .5, max: 1, kick: .35, shake: .3, muzzle: [0, .03, -.62], price: 260, desc: (TOUCH ? 'Fuoco automatico: tieni premuto COLPISCI.' : 'Fuoco automatico: tieni premuto il clic.') + ' Caricatore da 25 colpi da 2, ricarica in 2 secondi.' },
   { id: 'pompa', name: 'Fucile a salve', dmg: 15, cd: .85, rapCd: .16, perp: .85, max: 1, kick: 1.7, shake: 1.2, muzzle: [0, .03, -.84], price: 320, desc: '15 di danno: un colpo per un cavallo semplice. A ogni colpo saluti cordialmente: «Salve!»' },
   { id: 'lupara', name: 'Lupara a salve', dmg: 20, cd: .26, rapCd: .14, reload: 1.5, perp: 1.7, max: 3, kick: 2.0, shake: 1.4, muzzle: [0, .03, -.66], price: 420, desc: 'Due colpi di fila con rosata larga: colpisce fino a 3 cavalli, e ogni volta saluti. Poi si apre e ricarica.' },
   { id: 'razzi', name: 'Lanciapeperoncini', dmg: 40, cd: 2.8, rapCd: .6, rocket: true, kick: 2.4, shake: 1.6, muzzle: [0, .045, -.72], price: 600, desc: "Spara un peperoncino esplosivo. Tutti i cavalli vicini all'esplosione volano via." }
@@ -2709,7 +2814,7 @@ function renderShop() {
     if (it.kind === 'line') {
       const L = LINES[it.l], lv = S.lvl[it.l], max = lv >= L.tiers.length - 1, nw = WEAPONS[L.tiers[max ? lv : lv + 1]];
       owned = lv >= 0;
-      tagTxt = L.name + ' · tasto ' + (it.l + 1) + (lv < 0 ? ' · nuova arma' : max ? ' · livello massimo' : ' · upgrade ' + (lv + 1) + ' → ' + (lv + 2));
+      tagTxt = L.name + (TOUCH ? ' · arma ' : ' · tasto ') + (it.l + 1) + (lv < 0 ? ' · nuova arma' : max ? ' · livello massimo' : ' · upgrade ' + (lv + 1) + ' → ' + (lv + 2));
       name = max ? nw.name : (lv < 0 ? nw.name : WEAPONS[L.tiers[lv]].name + ' → ' + nw.name); desc = max ? 'Hai già l’arma migliore di questa linea.' : nw.desc;
       extra = '<p class="tiers">' + L.tiers.map((t, k) => '<span class="' + (k <= lv ? 'got' : '') + '">' + WEAPONS[t].name + '</span>').join(' › ') + '</p>';
     } else { tagTxt = it.kind === 'perm' ? 'Upgrade · ' + st.lvl + '/3' : 'Consumabile · ne hai ' + st.have; name = it.name; desc = it.desc; }
@@ -3904,6 +4009,7 @@ document.addEventListener('pointerlockchange', () => {
 document.addEventListener('pointerlockerror', () => { enableDrag(); });
 function enableDrag() { if (dragMode) return; dragMode = true; setHelp(); }
 function tryLock() {
+  if (TOUCH) return;
   try { const p = canvas.requestPointerLock(); if (p && p.catch) p.catch(() => enableDrag()); } catch (e) { enableDrag(); }
 }
 function setHelp() {
@@ -3926,7 +4032,7 @@ function pauseGame() {
 $('play').addEventListener('click', () => { resetGame('story'); startGame(); });
 $('playInf').addEventListener('click', () => { resetGame('inf'); startGame(); });
 $('playDun').addEventListener('click', () => { resetGame('dun'); startGame(); });
-$('playArena').addEventListener('click', () => { $('menu').classList.add('hidden'); $('lobby').classList.remove('hidden'); try { $('arName').value = localStorage.getItem('nduja-name') || ''; } catch (e) { } $('arStatus').textContent = ''; $('arName').focus(); lookStart(); });
+$('playArena').addEventListener('click', () => { $('menu').classList.add('hidden'); $('lobby').classList.remove('hidden'); try { $('arName').value = localStorage.getItem('nduja-name') || ''; } catch (e) { } $('arStatus').textContent = ''; if (!TOUCH) $('arName').focus(); lookStart(); });
 $('arBack').addEventListener('click', () => { $('lobby').classList.add('hidden'); showTitle(); });
 /* character preview in the lobby: a tiny separate renderer */
 const LK = { r: null, scene: null, cam: null, model: null, yaw: .5, drag: null, raf: 0 };
@@ -4032,7 +4138,8 @@ function updatePlayer(dt) {
   let fx = 0, fz = 0;
   if (keys.KeyW || keys.ArrowUp) fz += 1; if (keys.KeyS || keys.ArrowDown) fz -= 1;
   if (keys.KeyD || keys.ArrowRight) fx += 1; if (keys.KeyA || keys.ArrowLeft) fx -= 1;
-  const len = Math.hypot(fx, fz) || 1; fx /= len; fz /= len;
+  fx += TC.mx; fz += TC.mz;
+  const len = Math.max(1, Math.hypot(fx, fz)); fx /= len; fz /= len;
   const sp = (run && !eating ? 6.4 : crouch ? 2.3 : 4.1) * (eating ? .45 : 1) * (S.spdMul || 1);
   const sy = Math.sin(P.yaw), cy = Math.cos(P.yaw);
   const kk = RB.ice ? Math.min(1, dt * 1.6) : 1;
@@ -4073,7 +4180,7 @@ let lastPrompt = '';
 function setPrompt(a) {
   const el = $('prompt'), cr = $('cross');
   if (!a) { el.classList.add('hidden'); cr.classList.remove('on'); lastPrompt = ''; return; }
-  const txt = a.text || a.info;
+  const txt = tx(a.text || a.info);
   if (txt !== lastPrompt) { $('ptext').textContent = txt; lastPrompt = txt; }
   el.classList.remove('hidden'); el.classList.toggle('info', !a.text);
   cr.classList.toggle('on', !!a.text);
@@ -4177,6 +4284,7 @@ function frame() {
   }
   markerGroup.visible = !!tgt;
   if (tgt) { markerGroup.position.set(tgt[0], tgt[1] + Math.sin(now * 3.2) * .06, tgt[2]); markerGroup.rotation.y = now * 1.8; }
+  if (TOUCH) touchSync();
   /* overlays */
   if (heat > 0) { heat = Math.max(0, heat - dt * .9); $('heat').style.opacity = String(Math.min(1, heat * 1.3) * (.75 + .25 * Math.sin(now * 14))); }
   hurtA = Math.max(0, hurtA - dt * 1.8);
@@ -4188,12 +4296,108 @@ function frame() {
   renderer.render(scene, camera);
 }
 
+/* ============ touch controls ============ */
+/* left half: floating joystick (push past the rim to run). anywhere else: drag to look. */
+const TC = { mx: 0, mz: 0, move: null, look: {}, on: false };
+const STICK_R = 56;
+function stickReset() {
+  TC.move = null; TC.mx = TC.mz = 0; keys.ShiftLeft = false;
+  const s = $('stick'); s.classList.remove('on', 'run'); s.style.left = s.style.top = ''; s.firstElementChild.style.transform = '';
+}
+function stickMove(e) {
+  const m = TC.move, dx = e.clientX - m.x, dy = e.clientY - m.y, d = Math.hypot(dx, dy), k = d > STICK_R ? STICK_R / d : 1;
+  const dead = d < STICK_R * .18;
+  TC.mx = dead ? 0 : dx * k / STICK_R; TC.mz = dead ? 0 : -dy * k / STICK_R;
+  const run = d > STICK_R * 1.35 && -dy > Math.abs(dx) * .6;
+  keys.ShiftLeft = run; $('stick').classList.toggle('run', run);
+  $('stick').firstElementChild.style.transform = 'translate(' + dx * k + 'px,' + dy * k + 'px)';
+}
+function touchRelease() {
+  stickReset(); TC.look = {};
+  keys.Space = keys.KeyE = keys.KeyC = false; mouseHeld = false;
+  $('tbCrouch').setAttribute('aria-pressed', 'false');
+  document.querySelectorAll('.tb.down').forEach(b => b.classList.remove('down'));
+}
+function touchSync() {
+  const on = S.running && !S.dead;
+  if (on !== TC.on) { TC.on = on; $('touch').classList.toggle('hidden', !on); if (!on) touchRelease(); }
+  if (!on) return;
+  const ar = S.mode === 'arena', a = focusAction, use = !!a && !!(a.run || a.hold), b = $('tbUse');
+  b.classList.toggle('hidden', !use && !b.classList.contains('down'));
+  if (use) b.firstChild.textContent = a.hold ? 'Mangia' : 'Usa';
+  $('tbWeapon').classList.toggle('hidden', [0, 1, 2, 3, 4].filter(k => weaponOf(k) >= 0).length < 2);
+  const count = (id, n) => { const el = $(id); el.classList.toggle('hidden', !n); const t = '×' + n; if (el.lastElementChild.textContent !== t) el.lastElementChild.textContent = t; };
+  count('tbKit', S.kitN); count('tbRapid', S.rapidN);
+  $('tbChat').classList.toggle('hidden', !(ar && AR.room));
+}
+function goLandscape() {
+  const el = document.documentElement, req = el.requestFullscreen || el.webkitRequestFullscreen;
+  const lock = () => { try { const p = screen.orientation && screen.orientation.lock && screen.orientation.lock('landscape'); if (p && p.catch) p.catch(() => { }); } catch (e) { } };
+  try { if (!req || document.fullscreenElement || document.webkitFullscreenElement) { lock(); return; } const p = req.call(el, { navigationUI: 'hide' }); if (p && p.then) p.then(lock, () => { }); } catch (e) { }   // iPhone Safari has neither: the "rotate" screen covers it
+}
+function setupTouch() {
+  const layer = $('touch');
+  const lookStartAt = e => { TC.look[e.pointerId] = { x: e.clientX, y: e.clientY }; };
+  const lookMove = e => {
+    const l = TC.look[e.pointerId]; if (!l) return;
+    if (S.running && !S.dead) { const k = .0056 * CFG.sens; P.yaw -= (e.clientX - l.x) * k; P.pitch = clamp(P.pitch - (e.clientY - l.y) * k, -1.5, 1.5); }
+    l.x = e.clientX; l.y = e.clientY;
+  };
+  const capture = (el, e) => { e.preventDefault(); try { el.setPointerCapture(e.pointerId); } catch (x) { } };
+  layer.addEventListener('pointerdown', e => {
+    if (e.target !== layer) return; capture(layer, e);
+    if (AR.chatOpen) { chatClose(); return; }
+    if (!TC.move && e.clientX < window.innerWidth * .45) {
+      TC.move = { id: e.pointerId, x: e.clientX, y: e.clientY };
+      const s = $('stick'); s.classList.add('on'); s.style.left = e.clientX + 'px'; s.style.top = e.clientY + 'px';
+    } else lookStartAt(e);
+  });
+  layer.addEventListener('pointermove', e => { if (e.target !== layer) return; if (TC.move && e.pointerId === TC.move.id) stickMove(e); else lookMove(e); });
+  const end = e => { if (TC.move && e.pointerId === TC.move.id) stickReset(); delete TC.look[e.pointerId]; };
+  layer.addEventListener('pointerup', end); layer.addEventListener('pointercancel', end);
+  layer.addEventListener('contextmenu', e => e.preventDefault());
+  /* buttons: act on press; "up" fires on release too */
+  const button = (id, down, up, aim) => {
+    const b = $(id); let pid = null;
+    b.addEventListener('pointerdown', e => { capture(b, e); if (pid !== null && b.classList.contains('down')) return; pid = e.pointerId; b.classList.add('down'); if (aim) lookStartAt(e); down(); });
+    if (aim) b.addEventListener('pointermove', lookMove);
+    const off = e => { if (e.pointerId !== pid) return; pid = null; b.classList.remove('down'); delete TC.look[e.pointerId]; if (up) up(); };
+    b.addEventListener('pointerup', off); b.addEventListener('pointercancel', off); b.addEventListener('lostpointercapture', off);
+  };
+  button('tbFire', () => { mouseHeld = true; fire(); }, () => { mouseHeld = false; }, true);
+  button('tbJump', () => { keys.Space = true; }, () => { keys.Space = false; });
+  button('tbUse', () => { keys.KeyE = true; if (S.running && !S.dead && !S.busy && focusAction && focusAction.run) focusAction.run(); }, () => { keys.KeyE = false; }, true);
+  button('tbCrouch', () => { keys.KeyC = !keys.KeyC; $('tbCrouch').setAttribute('aria-pressed', String(keys.KeyC)); });
+  button('tbWeapon', () => { const own = [0, 1, 2, 3, 4].filter(k => weaponOf(k) >= 0); switchWeapon(own[(own.indexOf(S.slot) + 1) % own.length]); });
+  button('tbKit', () => useKit());
+  button('tbRapid', () => useRapid());
+  $('tbPause').addEventListener('click', () => { if (S.running && !S.dead) pauseGame(); });
+  $('tbChat').addEventListener('click', () => chatOpen());          // "click", so that the phone keyboard opens
+  $('slots').addEventListener('pointerdown', e => { const el = e.target.closest('[data-w]'); if (el && S.running) { e.preventDefault(); switchWeapon(+el.dataset.w); } });
+  /* full screen + landscape need a tap: ask when a match starts or resumes */
+  ['play', 'playInf', 'playDun', 'arJoin', 'resume', 'again', 'rotate'].forEach(id => $(id).addEventListener('click', goLandscape));
+  window.addEventListener('touchend', () => audioInit(), { passive: true });   // iOS unlocks audio on touchend only
+  const portrait = window.matchMedia('(orientation: portrait)');
+  const onTurn = () => { if (portrait.matches && S.running && !S.dead) pauseGame(); };
+  if (portrait.addEventListener) portrait.addEventListener('change', onTurn); else portrait.addListener(onTurn);
+  document.addEventListener('visibilitychange', () => { if (document.hidden && S.running && !S.dead) pauseGame(); });
+  /* texts that talk about keyboard and mouse */
+  $('arChatIn').placeholder = 'Scrivi e premi Invio'; $('arChatIn').setAttribute('enterkeyhint', 'send');
+  $('g4').textContent = tx($('g4').textContent);
+  const set = (sel, txt) => { const el = document.querySelector(sel); if (el) el.textContent = txt; };
+  set('#shop .note', 'Il gioco è in pausa mentre compri.');
+  set('#options .lede', "Prendi la 'nduja da un tavolo, il pane dal cesto, mettili insieme sul tagliere e tieni premuto MANGIA: 20 punti a morso. Libera ogni stanza, compra armi da Peppino nella Retrobottega e sconfiggi i boss.");
+  const ll = document.querySelector('#lobby .lede'); ll.textContent = ll.textContent.replace('(R)', '(tasto KIT)');
+  document.querySelector('#options .keys').innerHTML = [['Sinistra', 'Trascina per muoverti, spingi oltre il cerchio per correre'], ['Destra', 'Trascina per guardarti intorno'], ['Colpisci', 'Tieni premuto e trascina per mirare'], ['Usa', 'Compare vicino a oggetti, porte e Peppino'], ['Arma', 'Cambia arma (o tocca il numero)'], ['Giù', 'Abbassati / rialzati']].map(r => '<li><span class="caps"><span class="key">' + r[0] + '</span></span> ' + r[1] + '</li>').join('');
+}
+
 /* ============ boot ============ */
 function boot() {
   buildLights(); buildWorld();
   DEFS.slice(1).forEach(buildRoomGeneric); buildShop();
   buildGun(); buildWeapons(); buildHands(); S.weapon = -1; S.slot = -1; switchWeapon(0); S.fireCd = 0; renderGoals(); renderStats(); renderArms();
   applyRoom(DEFS[0]); moveNduja(pickSpot());
+  if (TOUCH) setupTouch();
   camera.position.set(P.x, P.y + 1.65, P.z);
   frame();
   window.__game = { pauseGame, keys, blocked, SA_LOG, metalPipe, memeKill, memeDeath, pipes, MUS, get ac() { return ac; }, CFG, S, P, DEFS, AR, arenaJoin, avatarOccluded, liveAvatars, lineOf, weaponOf, ARENAS, arenaApplyMap, BOSSES, shocks, DUN, newFloor, enterCell, goDoor, openPick, choosePerk, drawMinimap, updateFoals, updateProjs, get ROOMLIST() { return ROOMLIST; }, genRoom, buildProcRoom, LINES, SHOPDEF, applyRoom, travel, nextRoom, gotoShop, leaveShop, checkClear, spawnBoss, victory, respawnNduja, hitHorse, buy, openShop, closeShop, switchWeapon, useRapid, rockets, WEAPONS, camera, scene, colliders, foals, projs, shootProj, startGame, resetGame, spawnFoal, fire, RB, ray: () => ({ focusId, focusAction }), ndujaWorld, BOARD, NDUJA_POS, BASKET_POS, renderer, rayList, get room() { return curRoom; } };
