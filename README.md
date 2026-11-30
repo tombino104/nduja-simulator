@@ -1,4 +1,4 @@
-# 'Nduja Simulator
+# 'Nduja Simulator 🌶️
 
 Gioco 3D nel browser (Three.js) con modalità storia, dungeon, infinita e **Arena PvP multiplayer**.
 Questa repo contiene il gioco e il piccolo server che lo ospita: file statici, relay WebSocket per l'arena
