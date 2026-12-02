@@ -383,7 +383,7 @@ body.touch #pause.arpause { align-items: safe center; padding-bottom: 16px; }
   <div id="arBanner" class="hidden"><b id="arBannerTxt"></b><em id="arBannerSub"></em><span>Nuova partita tra <i id="arBannerN">6</i></span></div>
   <div id="bossbar" class="hidden"><span id="bossname">IL CAVALLO RE</span><div class="bar"><i id="bossfill"></i></div></div>
   <div id="nowPlaying"></div>
-  <div id="help">WASD muoviti &nbsp;·&nbsp; SPAZIO salta &nbsp;·&nbsp; SHIFT corri &nbsp;·&nbsp; CLIC colpisci/spara &nbsp;·&nbsp; E azione &nbsp;·&nbsp; 1-5 o rotella armi &nbsp;·&nbsp; C abbassati &nbsp;·&nbsp; R kit</div>
+  <div id="help">WASD muoviti &nbsp;·&nbsp; SPAZIO salta &nbsp;·&nbsp; SHIFT corri &nbsp;·&nbsp; CLIC colpisci/spara &nbsp;·&nbsp; E azione &nbsp;·&nbsp; 1-5, TAB o rotella armi &nbsp;·&nbsp; C abbassati &nbsp;·&nbsp; R kit</div>
   <div id="hot">PICCANTE!</div>
 </div>
 
@@ -2614,6 +2614,8 @@ function switchWeapon(slot, force) {
   const i = weaponOf(slot);
   if (i < 0 || S.dead || S.trans) return;
   if (!force && slot === S.slot && i === S.weapon) return;
+  if (S.weapon < 0 || !S.cdBank) S.cdBank = []; else S.cdBank[S.weapon] = { cd: S.fireCd, max: S.fireCdMax };
+  const bk = S.cdBank[i]; S.fireCd = bk ? bk.cd : 0; S.fireCdMax = bk ? bk.max : 1; S.cdBank[i] = null;
   S.slot = slot; S.weapon = i; S.swing = null; WEAPONS.forEach((w, k) => { WM[w.id].visible = k === i; });
   const w = WEAPONS[i];
   if (w.muzzle) muzzle.position.set(w.muzzle[0], w.muzzle[1], w.muzzle[2]);
@@ -3969,7 +3971,7 @@ setInterval(musTick, 70);
 /* ============ input ============ */
 window.addEventListener('keydown', e => {
   if (e.target && e.target.tagName === 'INPUT' && e.target.type === 'text') return;
-  if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) e.preventDefault();
+  if (['Tab', 'Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) e.preventDefault();
   if (e.repeat) return;
   if ((e.code === 'KeyT' || e.code === 'Enter') && S.mode === 'arena' && AR.room && S.running && !AR.chatOpen) { e.preventDefault(); chatOpen(); return; }
   keys[e.code] = true;
@@ -3980,6 +3982,7 @@ window.addEventListener('keydown', e => {
   if (e.code === 'KeyQ') useRapid();
   if (e.code === 'KeyR') useKit();
   if (/^Digit[1-5]$/.test(e.code)) switchWeapon(+e.code.slice(5) - 1);
+  if (e.code === 'Tab') { const own = [0, 1, 2, 3, 4].filter(k => weaponOf(k) >= 0); if (own.length > 1 && S.running && !S.dead) switchWeapon(own[(own.indexOf(S.slot) + (e.shiftKey ? own.length - 1 : 1)) % own.length]); }
   if ((e.code === 'Escape' || e.code === 'KeyP') && S.running && !S.dead) { if (locked) document.exitPointerLock(); else pauseGame(); }
 });
 window.addEventListener('keyup', e => { keys[e.code] = false; });
@@ -4014,7 +4017,7 @@ function tryLock() {
 }
 function setHelp() {
   const h = $('help'), arena = S.mode === 'arena';
-  h.innerHTML = 'WASD muoviti · SPAZIO salta · SHIFT corri · C abbassati · ' + (dragMode ? 'TRASCINA per guardare · CLIC o F colpisci · ' : 'CLIC colpisci · ') + (arena ? '1-5 armi · R medikit · T chat · ESC impostazioni' : 'E azione · 1-3 armi · Q raffica · R kit');
+  h.innerHTML = 'WASD muoviti · SPAZIO salta · SHIFT corri · C abbassati · ' + (dragMode ? 'TRASCINA per guardare · CLIC o F colpisci · ' : 'CLIC colpisci · ') + (arena ? '1-5 o TAB armi · R medikit · T chat · ESC impostazioni' : 'E azione · 1-3 o TAB armi · Q raffica · R kit');
   h.classList.remove('gone'); clearTimeout(setHelp.t); setHelp.t = setTimeout(() => h.classList.add('gone'), 20000);
 }
 function startGame() {
@@ -4204,6 +4207,7 @@ function frame() {
       moving = S.trans || S.adead ? false : updatePlayer(dt);
       S.time += dt; S.rt += dt;
       S.fireCd = Math.max(0, S.fireCd - dt);
+      if (S.cdBank) for (const b of S.cdBank) if (b) b.cd = Math.max(0, b.cd - dt);
       if (S.reloadT > 0) S.reloadT = Math.max(0, S.reloadT - dt);
       if (S.smgT > 0) { S.smgT = Math.max(0, S.smgT - dt); if (S.smgT === 0) { S.smg = SMG_MAG; renderArms(); } }
       if (S.rapid > 0) { S.rapid = Math.max(0, S.rapid - dt); if (S.rapid === 0) toast('Raffica finita.'); if (mouseHeld || keys.KeyF) fire(); }
