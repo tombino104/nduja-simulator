@@ -72,3 +72,4 @@ Dietro Cloudflare Tunnel i WebSocket funzionano senza configurazioni extra.
 
 Three.js (MIT, `public/vendor/three.LICENSE`); font Alfa Slab One, Barlow Condensed e Caveat (SIL Open Font License 1.1),
 distribuiti da `@fontsource`.
+ 
